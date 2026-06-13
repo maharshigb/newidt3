@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Sprouts - Smart Irrigation Prototype</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="High-fidelity interactive mobile prototype for Smart Sprouts, an AI-powered smart farming and irrigation app. Monitor soil moisture, control pumps, and optimize water usage.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================
+       MOBILE DEVICE SIMULATOR WRAPPER
+       ======================================================== -->
+  <div class="phone-simulator">
+    
+    <!-- Top Notch Status Bar -->
+    <div class="status-bar" id="system-status-bar">
+      <div class="time">09:41</div>
+      <div class="right-icons">
+        <!-- Signal Strength -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01"></path><path d="M7 20v-4"></path><path d="M12 20v-8"></path><path d="M17 20V8"></path><path d="M22 20V4"></path></svg>
+        <!-- Wi-Fi -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+        <!-- Battery -->
+        <svg width="18" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line></svg>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MAIN APP CONTAINER
+         ======================================================== -->
+    <div class="app-container">
+
+      <!-- Dynamic Top Header Navigation (Fixed) -->
+      <nav class="top-nav hidden" id="top-nav">
+        <!-- Back Button (Only visible on sub-screens if needed) -->
+        <button class="nav-action-btn" style="visibility: hidden;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <!-- Title -->
+        <h1 id="top-bar-title" data-translate="home_title">Smart Sprouts</h1>
+        <!-- Notification / Bell Icon -->
+        <button class="nav-action-btn" onclick="document.getElementById('bottom-nav-notif').click()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        </button>
+      </nav>
+
+      <!-- Dynamic Scrollable Screen Body -->
+      <div class="screen-content">
+
+        <!-- ==========================================
+             SCREEN 1: SPLASH SCREEN
+             ========================================== -->
+        <section class="app-screen active" id="screen-splash">
+          <div class="splash-logo-container">
+            <!-- Custom Sprout in Water Drop Logo -->
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+              <!-- Water Drop Background -->
+              <path d="M50 15 C28 48, 25 78, 50 88 C75 78, 72 48, 50 15 Z" fill="#2E7D32" opacity="0.15"/>
+              <path d="M50 20 C32 50, 30 75, 50 85 C70 75, 68 50, 50 20 Z" fill="#81C784" opacity="0.4"/>
+              <!-- Green Plant Sprout Leaf 1 -->
+              <path d="M50 85 C50 60, 35 48, 30 52 C25 56, 32 75, 50 85 Z" fill="#2E7D32"/>
+              <!-- Green Plant Sprout Leaf 2 -->
+              <path d="M50 85 C50 55, 68 40, 75 45 C82 50, 68 72, 50 85 Z" fill="#4CAF50"/>
+              <!-- Drop Accent -->
+              <path d="M42 28 C45 25, 48 24, 50 20 C52 24, 55 25, 58 28 Z" fill="#81C784"/>
+            </svg>
+            <h1 class="splash-title">Smart Sprouts</h1>
+            <p class="splash-tagline" data-translate="splash_tagline">Smart Farming Made Simple</p>
+          </div>
+          <div class="splash-loading-bar">
+            <div class="splash-loading-progress"></div>
+          </div>
+          <p class="splash-footer" data-translate="splash_footer">Version 1.0 • Designed for Indian Farmers</p>
+        </section>
+
+
+        <!-- ==========================================
+             SCREEN 2: LOGIN SCREEN
+             ========================================== -->
+        <section class="app-screen" id="screen-login">
+          <div class="language-shortcut">
+            <button class="lang-btn-mini active" data-lang="en">EN</button>
+            <button class="lang-btn-mini" data-lang="kn">ಕನ್ನಡ</button>
+          </div>
+
+          <!-- Modern farming flat illustration -->
+          <svg class="login-illus" viewBox="0 0 200 120" fill="none">
+            <!-- Sky background gradient -->
+            <rect width="200" height="120" rx="16" fill="#f0faf4"/>
+            <!-- Mountains/Hills -->
+            <path d="M-20 120 C40 80, 80 70, 140 120 Z" fill="#e1f2e5"/>
+            <path d="M60 120 C120 75, 160 65, 230 120 Z" fill="#c8e6c9"/>
+            <!-- Sun -->
+            <circle cx="150" cy="50" r="14" fill="#fff59d" opacity="0.8"/>
+            <circle cx="150" cy="50" r="10" fill="#fff176"/>
+            <!-- Sprinkler Pipe & Spray -->
+            <line x1="20" y1="110" x2="180" y2="110" stroke="#8d6e63" stroke-width="3"/>
+            <circle cx="60" cy="110" r="4" fill="#4e342e"/>
+            <path d="M60 110 C50 90, 45 80, 40 85 C35 90, 50 105, 60 110 Z" fill="#29b6f6" opacity="0.5"/>
+            <path d="M60 110 C70 90, 75 80, 80 85 C85 90, 70 105, 60 110 Z" fill="#29b6f6" opacity="0.5"/>
+            <!-- Sprouting Crops -->
+            <path d="M30 110 C30 100, 26 95, 22 98 C18 101, 25 107, 30 110 Z" fill="#2e7d32"/>
+            <path d="M120 110 C120 100, 116 95, 112 98 C108 101, 115 107, 120 110 Z" fill="#2e7d32"/>
+            <path d="M120 110 C120 98, 126 92, 130 95 C134 98, 125 107, 120 110 Z" fill="#4caf50"/>
+          </svg>
+
+          <div class="card login-card">
+            <h2 class="title-primary" data-translate="login_title">Login / ಲಾಗಿನ್</h2>
+            <p class="subtitle-secondary" data-translate="login_subtitle">Enter your 10-digit mobile number to verify</p>
+            
+            <div class="input-group">
+              <label class="input-label" data-translate="login_phone_label">Mobile Number / ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+              <div class="phone-input-container">
+                <div class="phone-prefix">+91</div>
+                <div class="input-field-wrapper" style="flex: 1;">
+                  <!-- Phone Icon -->
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <input type="tel" class="input-field" id="phone-number-input" placeholder="98765 43210" maxlength="10">
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn-primary" id="btn-get-otp" style="margin-top: 10px;">
+              <span data-translate="login_btn">Get OTP / ಒಟಿಪಿ ಪಡೆಯಿರಿ</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+          
+          <p class="subtitle-secondary" style="font-size: 11px; margin-top: 40px; padding: 0 10px;" data-translate="login_footer">
+            By continuing, you agree to our Terms & Privacy Policy
+          </p>
+        </section>
+
+
+        <!-- ==========================================
+             SCREEN 3: CREATE PROFILE SCREEN
+             ========================================== -->
+        <section class="app-screen" id="screen-create-profile">
+          <div class="card" style="margin-top: 10px;">
+            <h2 class="title-primary" data-translate="profile_create_title">Create Profile / ಪ್ರೊಫೈಲ್ ರಚಿಸಿ</h2>
+            <p class="subtitle-secondary">Fill in your farm details to configure smart water recommendation</p>
+            
+            <!-- Farmer name -->
+            <div class="input-group">
+              <label class="input-label" data-translate="profile_name_label">Farmer's Full Name / ರೈತರ ಪೂರ್ಣ ಹೆಸರು</label>
+              <div class="input-field-wrapper">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" class="input-field" id="farmer-name" placeholder="e.g. Basavaraj Patil" data-translate="profile_name_placeholder">
+              </div>
+            </div>
+            
+            <!-- Farm name -->
+            <div class="input-group">
+              <label class="input-label" data-translate="profile_farm_label">Farm Name / ಫಾರ್ಮ್ ಹೆಸರು</label>
+              <div class="input-field-wrapper">
+                <!-- Farm icon -->
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                <input type="text" class="input-field" id="farm-name" placeholder="e.g. Patil Organic Farms" data-translate="profile_farm_placeholder">
+              </div>
+            </div>
+            
+            <!-- Location -->
+            <div class="input-group">
+              <label class="input-label" data-translate="profile_loc_label">Location / ಸ್ಥಳ</label>
+              <div class="input-field-wrapper">
+                <!-- Pin icon -->
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <input type="text" class="input-field" id="farm-location" placeholder="e.g. Dharwad, Karnataka" data-translate="profile_loc_placeholder">
+              </div>
+            </div>
+            
+            <!-- Crop Chips -->
+            <div class="input-group">
+              <label class="input-label" data-translate="profile_crop_label">Primary Crop / ಪ್ರಮುಖ ಬೆಳೆ</label>
+              <div class="crop-chips-container">
+                <div class="crop-chip selected">Sugarcane / ಕಬ್ಬು</div>
+                <div class="crop-chip">Cotton / ಹತ್ತಿ</div>
+                <div class="crop-chip">Groundnut / ಶೇಂಗಾ</div>
+                <div class="crop-chip">Paddy / ಭತ್ತ</div>
+                <div class="crop-chip">Maize / ಜೋಳ</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="btn-save-profile" style="margin-top: 10px;">
+              <span data-translate="profile_save_btn">Save & Continue / ಉಳಿಸಿ ಮತ್ತು ಮುಂದುವರೆಯಿರಿ</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- ==========================================
+             SCREEN 4: HOME DASHBOARD
+             ========================================== -->
+        <section class="app-screen" id="screen-dashboard">
+          
+          <!-- Connection / weather strip -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; margin-top: -6px;">
+            <div class="header-sync-status">
+              <div class="pulse-dot"></div>
+              <span style="font-size: 11px; font-weight: 700; color: var(--text-secondary);" data-translate="home_sync">Online • Live Syncing</span>
+            </div>
+            <div class="badge badge-success">Active Crop: Sugarcane</div>
+          </div>
+
+          <!-- Weather Widget Card -->
+          <div class="card weather-widget">
+            <div class="weather-widget-top">
+              <div class="weather-location">
+                <!-- pin icon -->
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span data-translate="home_weather_location">Dharwad, India</span>
+              </div>
+              <!-- Weather SVG Icon (Partly Cloudy) -->
+              <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                <!-- Sun -->
+                <circle cx="26" cy="26" r="12" fill="#ffeb3b"/>
+                <line x1="26" y1="8" x2="26" y2="2" stroke="#ffeb3b" stroke-width="3"/>
+                <line x1="26" y1="44" x2="26" y2="50" stroke="#ffeb3b" stroke-width="3"/>
+                <!-- Cloud -->
+                <path d="M46 32 A 8 8 0 0 0 38 24 A 12 12 0 0 0 18 28 A 10 10 0 0 0 22 48 L 46 48 A 8 8 0 0 0 46 32 Z" fill="#eceff1"/>
+              </svg>
+            </div>
+            <div class="weather-temp" data-translate="home_weather_desc">29°C • Partly Cloudy</div>
+            <div class="weather-forecast" data-translate="home_weather_rain">Rain expected around 6 PM (80%)</div>
+          </div>
+
+          <!-- Soil Moisture Card -->
+          <div class="card" style="text-align: center;">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="home_moisture_title">Soil Moisture / ಮಣ್ಣಿನ ತೇವಾಂಶ</h3>
+            <div class="moisture-gauge-container">
+              <div class="gauge-svg-wrapper">
+                <svg width="140" height="140" viewBox="0 0 140 140">
+                  <circle class="gauge-circle-bg" cx="70" cy="70" r="60"/>
+                  <circle class="gauge-circle-progress" id="dashboard-moisture-ring" cx="70" cy="70" r="60"/>
+                </svg>
+                <div class="gauge-center-text">
+                  <span class="gauge-value" id="dashboard-moisture-val">48%</span>
+                  <div class="gauge-unit">Moisture</div>
+                </div>
+              </div>
+              <div class="moisture-status-text" id="dashboard-moisture-status" data-translate="home_moisture_status">Moisture Low - Sugarcane needs water soon</div>
+            </div>
+          </div>
+
+          <!-- Controller Grid: Pump status and Auto mode toggle -->
+          <div class="control-grid">
+            
+            <!-- Pump Control -->
+            <div class="control-card">
+              <span class="control-card-title" data-translate="home_pump_title">Pump 1 Status / ಪಂಪ್ 1 ಸ್ಥಿತಿ</span>
+              <div class="control-status-container">
+                <div class="control-status-value" id="pump-status-value" style="color: #c62828;">OFF / ಬಂದ್</div>
+              </div>
+              <button class="btn-pump-toggle" id="btn-pump-toggle" data-translate="home_pump_btn_on">Turn ON / ಚಾಲನೆ ಮಾಡಿ</button>
+            </div>
+
+            <!-- Auto Mode Toggle -->
+            <div class="control-card">
+              <span class="control-card-title" data-translate="home_auto_title">Smart Auto Mode / ಸ್ವಯಂಚಾಲಿತ ಮೋಡ್</span>
+              <div class="switch-wrapper" style="margin-top: 15px;">
+                <label class="custom-switch">
+                  <input type="checkbox" id="dashboard-auto-mode-switch" checked>
+                  <span class="slider-switch"></span>
+                </label>
+              </div>
+              <span style="font-size: 11px; font-weight: 600; color: var(--primary); margin-top: 8px; display: block;" data-translate="home_auto_desc">AI Auto Irrigation ON</span>
+            </div>
+
+          </div>
+
+          <!-- Water Tank Level Card -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="home_tank_title">Water Tank / ನೀರಿನ ಟ್ಯಾಂಕ್</h3>
+            <div class="tank-visual-container">
+              <div class="tank-graphic">
+                <div class="tank-water" id="dashboard-tank-fill"></div>
+              </div>
+              <div class="tank-data">
+                <span class="tank-percentage" id="dashboard-tank-val">72%</span>
+                <span class="subtitle-secondary" style="margin-bottom: 0;" data-translate="home_tank_level">72% Capacity (14,400L / 20,000L)</span>
+                <span style="font-size: 11px; color: var(--accent-teal); font-weight: 600;">Inflow Rate: 2.4 Liters/sec</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Recommendation -->
+          <div class="card ai-recommendation-card">
+            <div class="ai-header">
+              <!-- AI sparkling icon -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <span data-translate="home_recommend_title">AI Recommendation / ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಸಲಹೆ</span>
+            </div>
+            <p class="ai-text" data-translate="home_recommend_text">AI Recommendation: Sugar cane is entering growth stage. Soil moisture is 48%. Suggested irrigation time: 20 mins tonight.</p>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-box-title" data-translate="home_stat_water">Water Saved / ಉಳಿಸಿದ ನೀರು</span>
+              <span class="stat-box-value" style="color: var(--accent-blue);" data-translate="home_stat_water_val">14,200 Liters</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-title" data-translate="home_stat_power">Power Status / ವಿದ್ಯುತ್ ಸ್ಥಿತಿ</span>
+              <span class="stat-box-value" style="color: var(--primary);" data-translate="home_stat_power_val">3-Phase Active</span>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             SCREEN 5: ANALYTICS SCREEN
+             ========================================== -->
+        <section class="app-screen" id="screen-analytics">
+          
+          <!-- Filter Tabs -->
+          <div class="segmented-control">
+            <button class="segment-btn" data-translate="analytics_daily">Daily</button>
+            <button class="segment-btn active" data-translate="analytics_weekly">Weekly</button>
+            <button class="segment-btn" data-translate="analytics_monthly">Monthly</button>
+          </div>
+
+          <!-- Soil Moisture Weekly Line Chart -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="analytics_moisture_chart">Soil Moisture Weekly Trend / ತೇವಾಂಶದ ಪ್ರವೃತ್ತಿ</h3>
+            
+            <div class="chart-container">
+              <div class="critical-threshold-line"></div>
+              <div class="critical-threshold-label">Critical Limit (40%)</div>
+              
+              <!-- Inline SVG Line Chart -->
+              <svg width="100%" height="100%" viewBox="0 0 350 160" preserveAspectRatio="none">
+                <!-- Background grid lines -->
+                <line x1="0" y1="20" x2="350" y2="20" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>
+                <line x1="0" y1="60" x2="350" y2="60" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>
+                <line x1="0" y1="100" x2="350" y2="100" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>
+                <line x1="0" y1="140" x2="350" y2="140" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>
+                
+                <!-- Moisture Curve Area Gradient Fill -->
+                <path d="M 0 40 Q 50 120, 100 130 T 200 45 T 300 70 T 350 35 L 350 160 L 0 160 Z" fill="rgba(76, 175, 80, 0.15)"/>
+                
+                <!-- Moisture Spline Curve Line -->
+                <path d="M 0 40 Q 50 120, 100 130 T 200 45 T 300 70 T 350 35" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+                
+                <!-- Data Point Dots -->
+                <circle cx="50" cy="85" r="5" fill="var(--primary)" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="100" cy="130" r="5" fill="var(--accent-orange)" stroke="#ffffff" stroke-width="2"/> <!-- lowest -->
+                <circle cx="200" cy="45" r="5" fill="var(--primary)" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="300" cy="70" r="5" fill="var(--primary)" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: 8px; font-weight: 600;">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+
+          <!-- Water Usage Weekly Bar Chart -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="analytics_water_chart">Daily Water Usage (Liters) / ನೀರಿನ ಬಳಕೆ</h3>
+            
+            <div class="chart-container" style="height: 140px;">
+              <svg width="100%" height="100%" viewBox="0 0 350 140" preserveAspectRatio="none">
+                <!-- Bars -->
+                <!-- Mon: 400L -->
+                <rect x="15" y="60" width="28" height="80" rx="4" fill="var(--primary-light)"/>
+                <!-- Tue: 550L -->
+                <rect x="65" y="30" width="28" height="110" rx="4" fill="var(--primary)"/>
+                <!-- Wed: 150L (Rainy day) -->
+                <rect x="115" y="100" width="28" height="40" rx="4" fill="var(--accent-blue)"/>
+                <!-- Thu: 450L -->
+                <rect x="165" y="50" width="28" height="90" rx="4" fill="var(--primary-light)"/>
+                <!-- Fri: 500L -->
+                <rect x="215" y="40" width="28" height="100" rx="4" fill="var(--primary-light)"/>
+                <!-- Sat: 600L -->
+                <rect x="265" y="20" width="28" height="120" rx="4" fill="var(--primary)"/>
+                <!-- Sun: 350L -->
+                <rect x="315" y="70" width="28" height="70" rx="4" fill="var(--primary-light)"/>
+                
+                <!-- Values above highlighted bars -->
+                <text x="79" y="22" font-size="10" font-weight="700" fill="var(--text-primary)" text-anchor="middle">550L</text>
+                <text x="129" y="92" font-size="10" font-weight="700" fill="var(--accent-blue)" text-anchor="middle">Rain</text>
+                <text x="279" y="12" font-size="10" font-weight="700" fill="var(--text-primary)" text-anchor="middle">600L</text>
+              </svg>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: 8px; font-weight: 600; padding: 0 5px;">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+
+          <!-- Optimization card -->
+          <div class="card" style="border-left: 5px solid var(--accent-teal); background-color: var(--primary-light);">
+            <div class="ai-header" style="color: var(--accent-teal);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span data-translate="analytics_opt_title">AI Optimization / ಆಪ್ಟಿಮೈಸೇಶನ್</span>
+            </div>
+            <p class="ai-text" style="font-size: 13px; line-height: 1.5;" data-translate="analytics_opt_text">AI Optimization: Irrigating during early morning (5 AM - 7 AM) or late evening reduces evaporation loss by 18% and saves energy.</p>
+          </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             SCREEN 6: NOTIFICATIONS SCREEN
+             ========================================== -->
+        <section class="app-screen" id="screen-notifications">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; margin-top: -6px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Recent Alerts & Activity</div>
+            <button id="btn-clear-notifications" style="background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 700; cursor: pointer;" data-translate="notif_clear">Clear All / ಅಳಿಸಿಹಾಕು</button>
+          </div>
+
+          <!-- List Container -->
+          <div class="notifications-list" id="notif-list-container">
+            
+            <!-- Item 1: Critical moisture alert -->
+            <div class="notif-card unread critical">
+              <div class="notif-icon-wrapper">
+                <svg viewBox="0 0 24 24" stroke="var(--accent-red)" stroke-width="2.5" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              </div>
+              <div class="notif-content">
+                <div class="notif-title">CRITICAL ALERT: Soil Moisture Low</div>
+                <div class="notif-body">Zone B (Sugarcane) soil moisture dropped to 32% (Threshold is 40%). Sugarcane needs immediate watering.</div>
+                <div class="notif-time">10 mins ago</div>
+              </div>
+            </div>
+
+            <!-- Item 2: Pump ON activity log -->
+            <div class="notif-card log">
+              <div class="notif-icon-wrapper">
+                <svg viewBox="0 0 24 24" stroke="var(--primary)" stroke-width="2.5" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div class="notif-content">
+                <div class="notif-title">PUMP ACTIVITY LOG</div>
+                <div class="notif-body">Pump 1 was turned ON automatically by AI Auto Mode. Soil moisture has restored to 52%.</div>
+                <div class="notif-time">2 hours ago</div>
+              </div>
+            </div>
+
+            <!-- Item 3: Water Tank Warning -->
+            <div class="notif-card warning">
+              <div class="notif-icon-wrapper">
+                <svg viewBox="0 0 24 24" stroke="var(--accent-orange)" stroke-width="2.5" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </div>
+              <div class="notif-content">
+                <div class="notif-title">WATER TANK WARNING</div>
+                <div class="notif-body">Water tank level is critically low at 18%. Refill recommended before scheduling the next irrigation cycle.</div>
+                <div class="notif-time">5 hours ago</div>
+              </div>
+            </div>
+
+            <!-- Item 4: Pump OFF log -->
+            <div class="notif-card log">
+              <div class="notif-icon-wrapper">
+                <svg viewBox="0 0 24 24" stroke="var(--primary)" stroke-width="2.5" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div class="notif-content">
+                <div class="notif-title">PUMP ACTIVITY LOG</div>
+                <div class="notif-body">Pump 1 was turned OFF automatically after running for 25 minutes.</div>
+                <div class="notif-time">Yesterday, 8:30 PM</div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             SCREEN 7: PROFILE SCREEN
+             ========================================== -->
+        <section class="app-screen" id="screen-profile">
+          
+          <!-- Profile Card -->
+          <div class="card profile-header-card">
+            <div class="profile-avatar-wrapper">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <div class="profile-user-info">
+              <div class="profile-name profile-farmer-name-display">Basavaraj Patil</div>
+              <div style="font-size: 13px; color: var(--text-secondary);" class="profile-location-display">Dharwad, Karnataka</div>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Mobile: +91 98765 43210</div>
+            </div>
+          </div>
+
+          <!-- Farm Details Card -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="profile_farm_info">Farm Information / ಫಾರ್ಮ್ ಮಾಹಿತಿ</h3>
+            <div class="profile-details-grid">
+              <div class="profile-detail-row">
+                <span class="profile-detail-label">Farm Name</span>
+                <span class="profile-detail-value profile-farm-name-display">Patil Organic Farms</span>
+              </div>
+              <div class="profile-detail-row">
+                <span class="profile-detail-label">Total Land Area</span>
+                <span class="profile-detail-value">12 Acres</span>
+              </div>
+              <div class="profile-detail-row">
+                <span class="profile-detail-label">Primary Crop</span>
+                <span class="profile-detail-value">Sugarcane / ಕಬ್ಬು</span>
+              </div>
+              <div class="profile-detail-row">
+                <span class="profile-detail-label">Device Connected</span>
+                <span class="profile-detail-value" style="color: var(--primary);">SS-99302-IRR (Online)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resource Savings/Impact Stats Card -->
+          <div class="card" style="background-color: var(--primary-light); border-color: var(--border);">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="profile_saved_stats">Resource Savings / ಸಂಪನ್ಮೂಲ ಉಳಿತಾಯ</h3>
+            
+            <div class="achievement-row">
+              <div class="achievement-icon" style="background-color: #e3f2fd;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.5"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-13-7-13S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+              </div>
+              <div class="achievement-data">
+                <span class="achievement-title">Total Water Saved</span>
+                <span class="achievement-value" style="color: var(--accent-blue);">14,200 Liters</span>
+              </div>
+            </div>
+
+            <div class="achievement-row">
+              <div class="achievement-icon" style="background-color: #fffde7;">
+                <!-- lightning bolt icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbc02d" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="achievement-data">
+                <span class="achievement-title">Electricity Cost Saved</span>
+                <span class="achievement-value" style="color: #b79c00;">₹3,450</span>
+              </div>
+            </div>
+
+            <div class="achievement-row">
+              <div class="achievement-icon" style="background-color: #e8f5e9;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="achievement-data">
+                <span class="achievement-title">Eco Health Score</span>
+                <span class="achievement-value" style="color: var(--primary);">95 / 100 (Excellent)</span>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="btn-secondary" id="btn-edit-profile" onclick="navigateTo('screen-create-profile')" style="margin-top: 10px;" data-translate="profile_edit_btn">
+            Edit Profile / ವಿವರಗಳನ್ನು ಬದಲಿಸಿ
+          </button>
+        </section>
+
+
+        <!-- ==========================================
+             SCREEN 8: SETTINGS SCREEN
+             ========================================== -->
+        <section class="app-screen" id="screen-settings">
+          
+          <!-- Language Selector -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="settings_lang_title">Language / ಭಾಷೆ</h3>
+            <div class="segmented-control" style="margin-bottom: 0; margin-top: 10px;">
+              <button class="segment-btn language-segmented-btn active" data-lang="en">English</button>
+              <button class="segment-btn language-segmented-btn" data-lang="kn">ಕನ್ನಡ (Kannada)</button>
+            </div>
+          </div>
+
+          <!-- Auto Irrigation Settings (Moisture Threshold Slider) -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="settings_auto_title">Auto Irrigation Settings / ಸ್ವಯಂಚಾಲಿತ ನೀರಾವರಿ</h3>
+            <div class="settings-slider-container">
+              <div class="slider-value-display">
+                <span style="color: var(--text-secondary); font-size: 13px;">Soil Moisture Threshold</span>
+                <span id="moisture-slider-value" style="color: var(--primary);">40%</span>
+              </div>
+              <input type="range" min="20" max="60" value="40" class="slider-control" id="moisture-slider">
+              <div class="slider-labels">
+                <span>Dryer (20%)</span>
+                <span>Wetter (60%)</span>
+              </div>
+            </div>
+            <p class="subtitle-secondary" style="font-size: 12px; margin-bottom: 0; margin-top: 12px; line-height: 1.4;" id="moisture-slider-text" data-translate="settings_auto_desc">
+              Automatically turns ON pump when soil moisture falls below 40%
+            </p>
+          </div>
+
+          <!-- Notification Toggles -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px; margin-bottom: 12px;" data-translate="settings_notif_title">Notifications / ಅಧಿಸೂಚನೆಗಳು</h3>
+            
+            <div class="switch-wrapper" style="margin-bottom: 14px;">
+              <div class="switch-label">
+                <span data-translate="settings_notif_moisture">Low Moisture Alerts</span>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+
+            <div class="switch-wrapper" style="margin-bottom: 14px;">
+              <div class="switch-label">
+                <span data-translate="settings_notif_pump">Pump Activity Logs</span>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+
+            <div class="switch-wrapper">
+              <div class="switch-label">
+                <span data-translate="settings_notif_tank">Water Tank Warnings</span>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Connected Device Settings -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="settings_device_title">Device Settings / ಸಾಧನದ ವಿವರಗಳು</h3>
+            <div class="profile-details-grid" style="margin-top: 10px;">
+              <div class="profile-detail-row">
+                <span class="profile-detail-label" data-translate="settings_device_model">Device Model: SmartSprout-V2</span>
+                <span class="profile-detail-value" style="color: var(--primary);">V2.4.1</span>
+              </div>
+              <div class="profile-detail-row">
+                <span class="profile-detail-label" data-translate="settings_device_signal">Signal Strength: Excellent (92%)</span>
+                <!-- wifi icon -->
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path></svg>
+              </div>
+              <div class="profile-detail-row" style="border-bottom: none; padding-bottom: 0;">
+                <span class="profile-detail-label" data-translate="settings_device_sync">Sync Interval: Every 10 mins</span>
+                <span class="profile-detail-value">Automatic</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appearance (Dark Mode Toggle) -->
+          <div class="card">
+            <h3 class="title-primary" style="font-size: 15px;" data-translate="settings_theme_title">Appearance / ನೋಟ</h3>
+            <div class="switch-wrapper" style="margin-top: 12px;">
+              <div class="switch-label">
+                <span data-translate="settings_theme_dark">Dark Mode / ಡಾರ್ಕ್ ಮೋಡ್</span>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dark-mode-switch">
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- Dynamic Bottom Navigation Bar (Fixed) -->
+      <nav class="bottom-nav hidden" id="bottom-nav">
+        <!-- Home Tab -->
+        <button class="bottom-nav-item active" data-screen="screen-dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </button>
+        <!-- Analytics Tab -->
+        <button class="bottom-nav-item" data-screen="screen-analytics">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Analytics</span>
+        </button>
+        <!-- Notifications Tab -->
+        <button class="bottom-nav-item" data-screen="screen-notifications" id="bottom-nav-notif">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>Alerts</span>
+        </button>
+        <!-- Profile Tab -->
+        <button class="bottom-nav-item" data-screen="screen-profile">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Profile</span>
+        </button>
+        <!-- Settings Tab -->
+        <button class="bottom-nav-item" data-screen="screen-settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
